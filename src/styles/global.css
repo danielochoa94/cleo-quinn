@@ -219,6 +219,9 @@ html:not(.eyes-ready) [data-mood] { animation: show 0s 2s both; }
 .plan legend { padding: 0; margin-bottom: 6px; }
 .plan form > label { display: grid; gap: 6px; }
 .plan :is(input:not([type=radio]), textarea) { display: block; width: 100%; min-height: 54px; padding: 12px 14px; border: 0; border-radius: 10px; background: #fff; color: var(--aubergine); font: inherit; }
+/* iOS gives its native date field a fixed width that spills out of the column. */
+.plan input[type=date] { appearance: none; -webkit-appearance: none; min-width: 0; max-width: 100%; }
+.plan ::-webkit-date-and-time-value { text-align: left; }
 .plan textarea { resize: vertical; }
 .plan .pay label { border-color: rgb(255 255 255 / .4); }
 .plan .pay label:has(:checked) { background: var(--pink); border-color: var(--pink); color: var(--aubergine); box-shadow: none; }
@@ -412,6 +415,7 @@ footer :focus-visible { outline-color: #fff; }
 }
 
 @media (max-width: 760px) {
+  .plan form { grid-template-columns: 1fr; }
   .upcoming { grid-template-columns: 1fr 1fr; }
   :root { --head: 68px; }
   .wordmark { width: 150px; }
