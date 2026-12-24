@@ -1,0 +1,82 @@
+---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/newsreader/wght.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Wordmark from '../components/Wordmark.astro';
+import Eye from '../components/Eye.astro';
+import share from '../assets/pouch.webp';
+import { EMAIL, ETSY } from '../data/catalog';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+  headerTone?: 'lilac' | 'blush';
+}
+
+const {
+  title,
+  description = 'Statement clips, grip socks, and beauty essentials to use, wear, and give. Inspired by Brooklyn and Egypt.',
+  image = share,
+  headerTone = 'blush',
+} = Astro.props;
+const fullTitle = title ? `${title} | Cleo Quinn` : 'Cleo Quinn | Life’s little joys';
+const og = await getImage({ src: image, width: 1200, format: 'jpeg' });
+const links = [
+  ['Shop', '/shop'],
+  ['Coming soon', '/#coming-soon'],
+  ['Bridal', '/#bridal'],
+  ['About', '/about'],
+  ['Contact', '/contact'],
+];
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class={`site ${headerTone}`}>
+      <a class="home" href="/" aria-label="Cleo Quinn, home"><Wordmark /></a>
+      <nav class="wide" aria-label="Main">
+        {links.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main">{links.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+      </details>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site">
+      <div class="foot-eye"><Eye id="foot" /></div>
+      <div class="foot-links">
+        <Wordmark />
+        <nav aria-label="Footer">
+          {links.map(([label, href]) => <a href={href}>{label}</a>)}
+          <a href={ETSY}>Etsy</a>
+        </nav>
+        <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/eyes';
+      import '../scripts/ui';
+    </script>
+  </body>
+</html>

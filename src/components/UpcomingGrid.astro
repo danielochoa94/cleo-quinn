@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { mailto, upcoming } from '../data/catalog';
+---
+
+<ul class="upcoming">
+  {
+    upcoming.map((u, i) => (
+      <li>
+        <div class="tile"><Image src={u.photo} alt={u.name} widths={[260, 520]} sizes={i === 0 ? '400px' : '(max-width: 760px) 45vw, 220px'} /></div>
+        <h3>{u.name}</h3>
+        <p>{u.blurb}</p>
+        <p class="meta">
+          {u.price && <span>${u.price}</span>}
+          <a href={mailto(`Tell me when the ${u.name} is ready`)} aria-label={`Email me when the ${u.name} is ready`}>Tell me when</a>
+        </p>
+      </li>
+    ))
+  }
+</ul>

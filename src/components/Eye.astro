@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<svg class="eye" data-eye viewBox="0 -70 1000 680" aria-hidden="true">
+  <defs>
+    <clipPath id={`${id}-lids`}><path d="M24 390Q500 -4 976 390Q500 784 24 390Z" /></clipPath>
+  </defs>
+  <g class="lashes"><path d="M92 122l72 88M274 -4l50 128M500 -44v136M726 -4l-50 128M908 122l-72 88" /></g>
+  <g class="lids">
+    <path class="white" d="M24 390Q500 -4 976 390Q500 784 24 390Z" />
+    <g clip-path={`url(#${id}-lids)`}>
+      <g data-iris>
+        <circle class="iris" cx="500" cy="390" r="166" />
+        <circle class="pupil" cx="500" cy="390" r="80" />
+        <circle class="glint" cx="550" cy="340" r="30" />
+      </g>
+    </g>
+    <path class="rim" d="M24 390Q500 -4 976 390Q500 784 24 390Z" />
+  </g>
+</svg>

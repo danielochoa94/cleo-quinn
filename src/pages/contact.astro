@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { EMAIL, ETSY, mailto } from '../data/catalog';
+import ankh from '../assets/bridal-ankh.webp';
+
+const topics = [
+  ['An order', 'Question about my order'],
+  ['Bridal or bachelorette', 'Bridal and bachelorette'],
+  ['Something coming soon', 'Tell me what’s coming'],
+  ['Just saying hi', 'Hi, Hannah'],
+];
+---
+
+<Base title="Contact" description="Questions about an order, a bridal or bachelorette event, or what’s next? Write to Cleo Quinn.">
+  <div class="contact">
+    <div>
+      <h1>Say hello</h1>
+      <p>What’s it about?</p>
+      <ul>{topics.map(([label, subject]) => <li><a href={mailto(subject)}>{label}</a></li>)}</ul>
+      <p>Each one starts an email to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We’re also <a href={ETSY}>on Etsy</a>.</p>
+    </div>
+    <Image src={ankh} alt="White silk pajamas with an ankh embroidered on the pocket" widths={[600, 982]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" />
+  </div>
+</Base>

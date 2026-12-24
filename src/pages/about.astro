@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import cutLotus from '../assets/cut-lotus.png';
+import cutClip from '../assets/cut-clip.png';
+import unboxing from '../assets/unboxing.webp';
+---
+
+<Base title="About" description="Cleo Quinn is a collection of life’s little joys, inspired by Brooklyn and Egypt, and the love story that brought them together." headerTone="lilac">
+  <article class="letter">
+    <h1>Brooklyn, Egypt, and the love story that brought them together</h1>
+    <Image class="letter-clip" src={cutClip} alt="" widths={[300, 520]} sizes="300px" loading="eager" />
+    <div>
+      <p>Cleo Quinn is a collection of life’s little joys, inspired by Brooklyn and Egypt.</p>
+      <p>I’m Hannah. Brooklyn is home, and through my husband Ahmed, Egypt became part of my family. I wanted to hold a little of both: cobalt evil eyes, blush lotus, the beauty of the Nile, and the character of our neighborhood.</p>
+      <p>From statement clips to beauty essentials, I’m building things I’d love to use, wear, and give. Small pleasures that make everyday moments feel personal.</p>
+      <p class="sign">With love, Hannah</p>
+      <a class="btn" href="/shop">Shop the collection</a>
+    </div>
+    <Image class="letter-lotus" src={cutLotus} alt="" widths={[300, 540]} sizes="320px" loading="eager" />
+  </article>
+  <Image class="bleed" src={unboxing} alt="Croc pouch, clip, and socks in a navy gift box lined with eye-print tissue" widths={[900, 1920]} sizes="100vw" />
+</Base>

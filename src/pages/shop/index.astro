@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProductPanel from '../../components/ProductPanel.astro';
+import UpcomingGrid from '../../components/UpcomingGrid.astro';
+import { available, ETSY, preorder } from '../../data/catalog';
+---
+
+<Base title="Shop" description="Shop Cleo Quinn clips and grippy socks, pre-order the crocodile pouch, and see what’s coming next.">
+  <section class="band page-head">
+    <h1>Shop</h1>
+    <p>Clips and socks are ready to go. You’ll also find us <a href={ETSY}>on Etsy</a>.</p>
+  </section>
+  <section aria-labelledby="now">
+    <h2 id="now" class="sr">Available now</h2>
+    <div class="panels">{available.map((p) => <ProductPanel product={p} />)}</div>
+  </section>
+  <section class="band">
+    <h2>Pre-order</h2>
+    <div class="pre">
+      {
+        preorder.map((p) => (
+          <a href={`/shop/p/${p.slug}`}>
+            <span class="pre-art"><Image src={p.photos[0].src} alt={p.photos[0].alt} widths={[480, 1200]} sizes="(max-width: 760px) 100vw, 60vw" /></span>
+            <span class="row"><span>{p.name}</span><span>${p.price}</span></span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+  <section class="band more">
+    <h2>Coming soon</h2>
+    <UpcomingGrid />
+  </section>
+</Base>

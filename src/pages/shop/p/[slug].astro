@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import { ETSY, products, type Product } from '../../../data/catalog';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const main = product.photos[0].src;
+const others = products.filter((p) => p !== product).slice(0, 3);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  description: product.blurb,
+  image: new URL(product.photos[0].src.src, Astro.site).href,
+  brand: { '@type': 'Brand', name: 'Cleo Quinn' },
+  offers: {
+    '@type': 'Offer',
+    price: product.price,
+    priceCurrency: 'USD',
+    availability: `https://schema.org/${product.status === 'available' ? 'InStock' : 'PreOrder'}`,
+    url: product.buyUrl,
+  },
+};
+---
+
+<Base title={product.name} description={product.blurb} image={product.photos[0].src}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  <div class="product">
+    <div class:list={['gallery', { solo: product.photos.length === 1, wide: main.width > main.height, small: main.width < 400 }]}>
+      {
+        product.photos.map((photo, i) => (
+          <Image src={photo.src} alt={photo.alt} widths={[480, 1000]} sizes="(max-width: 900px) 100vw, 60vw" loading={i === 0 ? 'eager' : 'lazy'} />
+        ))
+      }
+    </div>
+    <div class="buy">
+      {product.status === 'preorder' && <p class="soon">Pre-order</p>}
+      <h1>{product.name}</h1>
+      <p class="price">${product.price}</p>
+      <p>{product.blurb}</p>
+      {
+        product.colors && (
+          <ul class="colors" aria-label="Colors">
+            {product.colors.map((c) => <li><span style={`--c:${c.swatch}`} />{c.name}</li>)}
+          </ul>
+        )
+      }
+      <a class="btn" href={product.buyUrl}>{product.status === 'available' ? 'Buy now' : 'Pre-order'}</a>
+      <p class="note">
+        {product.colors && 'Pick your color at checkout. '}{product.status === 'available' && <>Prefer Etsy? <a href={ETSY}>Visit our shop there</a>.</>}
+      </p>
+    </div>
+  </div>
+  <section class="band others">
+    <h2>More little joys</h2>
+    <ul>
+      {
+        others.map((p) => (
+          <li>
+            <a href={`/shop/p/${p.slug}`}>
+              <span class:list={['others-art', p.tone, { photo: !p.cutout }]}><Image src={p.cutout ?? p.photos[0].src} alt="" widths={[300, 550]} sizes="(max-width: 760px) 45vw, 30vw" /></span>
+              <span class="row"><span>{p.name}</span><span>${p.price}</span></span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
