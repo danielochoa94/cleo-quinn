@@ -24,18 +24,18 @@ for (const p of products) {
 
 <script type="application/json" id="bag-items" is:inline set:html={JSON.stringify(items)} />
 <template id="bag-line">
-  <li class="line">
-    <a class="line-art"><img alt="" /></a>
+  <li class="item">
+    <a class="item-art"><img alt="" /></a>
     <div>
-      <a class="line-name"></a>
-      <p class="line-meta"></p>
+      <a class="item-name"></a>
+      <p class="item-meta"></p>
       <div class="qty">
         <button type="button" data-step="-1">−</button>
         <output></output>
         <button type="button" data-step="1">+</button>
       </div>
     </div>
-    <span class="line-price"></span>
+    <span class="item-price"></span>
   </li>
 </template>
 <dialog class="bag" id="bag" aria-labelledby="bag-title">

@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Eye from '../components/Eye.astro';
+import UpcomingGrid from '../components/UpcomingGrid.astro';
+import { mailto } from '../data/catalog';
+import airport from '../assets/airport.webp';
+import travel from '../assets/travel.webp';
+import horoscope from '../assets/horoscope.webp';
+import silk from '../assets/silk.webp';
+---
+
+<Base title="Coming soon" description="What Cleo Quinn is making next: the travel collection, silk pajamas, and beauty essentials." image={travel}>
+  <section class="soon-hero">
+    <Eye id="soon" mood="drowsy" />
+    <h1>Coming soon</h1>
+    <p>Travel sets, silk pajamas, and beauty essentials. Pick a favorite and we’ll email you when it’s ready.</p>
+  </section>
+
+  <section class="travel">
+    <Image class="travel-photo" src={airport} alt="Traveler crossing an airport tarmac with a navy eye tote and a croc pouch" widths={[640, 1280]} sizes="(max-width: 900px) 100vw, 42vw" />
+    <div class="travel-text">
+      <h2>The travel collection</h2>
+      <p>From TSA to unpacking, we’ve got you covered with essentials.</p>
+      <a class="btn line" href={mailto('Tell me when the travel collection is ready')}>Tell me when it lands</a>
+      <Image src={travel} alt="Lotus-print packing cubes, neck pillow, eye mask, and pouches laid flat" widths={[700, 1400]} sizes="(max-width: 900px) 100vw, 55vw" />
+    </div>
+  </section>
+
+  <section class="sleep">
+    <figure>
+      <Image src={horoscope} alt="Navy silk pajamas printed with gold constellations and a ram" widths={[700, 1400]} sizes="(max-width: 760px) 100vw, 50vw" />
+      <figcaption>
+          <h2>The horoscope collection</h2>
+        <p>100% silk pajamas, designed for your zodiac.</p>
+        <p><a href={mailto('Tell me when the horoscope collection is ready')}>Tell me when it’s ready</a></p>
+      </figcaption>
+    </figure>
+    <figure>
+      <Image src={silk} alt="Pale blue silk pajamas with an eye on the pocket, a sleep mask, and a scrunchie" widths={[700, 1400]} sizes="(max-width: 760px) 100vw, 50vw" />
+      <figcaption>
+          <h2>Simply silk pajamas</h2>
+        <p>Shown with a sleep mask, drawstring bag, and scrunchie.</p>
+        <p><a href={mailto('Tell me when the silk pajamas are ready')}>Tell me when they’re ready</a></p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="band more">
+    <h2>More on the way</h2>
+    <UpcomingGrid />
+  </section>
+</Base>

@@ -23,13 +23,11 @@ import cutLotus from '../assets/cut-lotus.png';
 
 <script>
   const sign = document.querySelector<HTMLElement>('.sign')!;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    sign.classList.add('unsigned');
-    // Watches the line above, since a fully clipped element never counts as visible.
-    new IntersectionObserver(([entry], observer) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      sign.classList.replace('unsigned', 'signing');
-    }, { rootMargin: '0px 0px -80px' }).observe(sign.previousElementSibling!);
-  }
+  sign.classList.add('unsigned');
+  // Watches the line above, since a fully clipped element never counts as visible.
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    sign.classList.replace('unsigned', 'signing');
+  }, { rootMargin: '0px 0px -80px' }).observe(sign.previousElementSibling!);
 </script>

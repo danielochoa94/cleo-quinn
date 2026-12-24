@@ -3,19 +3,14 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Eye from '../components/Eye.astro';
 import ProductPanel from '../components/ProductPanel.astro';
-import UpcomingGrid from '../components/UpcomingGrid.astro';
-import { available, mailto, preorder } from '../data/catalog';
+import { available, preorder } from '../data/catalog';
 import cutClip from '../assets/cut-clip.png';
 import cutLotus from '../assets/cut-lotus.png';
 import pouch from '../assets/pouch.webp';
 import pilates from '../assets/pilates.webp';
 import coffee from '../assets/coffee.webp';
-import airport from '../assets/airport.webp';
 import travel from '../assets/travel.webp';
-import horoscope from '../assets/horoscope.webp';
-import silk from '../assets/silk.webp';
 import veil from '../assets/bridal-veil.webp';
-import scarab from '../assets/bridal-scarab.webp';
 ---
 
 <Base>
@@ -56,48 +51,22 @@ import scarab from '../assets/bridal-scarab.webp';
     </div>
   </section>
 
-  <section id="coming-soon" class="travel">
-    <Image class="travel-photo" src={airport} alt="Traveler crossing an airport tarmac with a navy eye tote and a croc pouch" widths={[640, 1280]} sizes="(max-width: 900px) 100vw, 42vw" />
+  <section class="travel teaser">
     <div class="travel-text">
       <p class="soon">Coming soon</p>
       <h2>The travel collection</h2>
       <p>From TSA to unpacking, we’ve got you covered with essentials.</p>
-      <a class="btn line" href={mailto('Tell me when the travel collection is ready')}>Tell me when it lands</a>
-      <Image src={travel} alt="Lotus-print packing cubes, neck pillow, eye mask, and pouches laid flat" widths={[700, 1400]} sizes="(max-width: 900px) 100vw, 55vw" />
+      <a class="btn line" href="/coming-soon">See what’s coming</a>
     </div>
+    <Image src={travel} alt="Lotus-print packing cubes, neck pillow, eye mask, and pouches laid flat" widths={[700, 1400]} sizes="(max-width: 900px) 100vw, 58vw" />
   </section>
 
-  <section class="sleep">
-    <figure>
-      <Image src={horoscope} alt="Navy silk pajamas printed with gold constellations and a ram" widths={[700, 1400]} sizes="(max-width: 760px) 100vw, 50vw" />
-      <figcaption>
-        <p class="soon">Coming soon</p>
-        <h2>The horoscope collection</h2>
-        <p>100% silk pajamas, designed for your zodiac.</p>
-      </figcaption>
-    </figure>
-    <figure>
-      <Image src={silk} alt="Pale blue silk pajamas with an eye on the pocket, a sleep mask, and a scrunchie" widths={[700, 1400]} sizes="(max-width: 760px) 100vw, 50vw" />
-      <figcaption>
-        <p class="soon">Coming soon</p>
-        <h2>Simply silk pajamas</h2>
-        <p>Shown with a sleep mask, drawstring bag, and scrunchie.</p>
-      </figcaption>
-    </figure>
-  </section>
-
-  <section class="band more">
-    <h2>More on the way</h2>
-    <UpcomingGrid />
-  </section>
-
-  <section id="bridal" class="bridal">
+  <section class="bridal">
     <Image src={veil} alt="Sheer white veil embroidered “don’t mind if I do” in pink" widths={[700, 1400]} sizes="(max-width: 900px) 100vw, 50vw" />
     <div>
       <h2>Don’t mind if I do</h2>
       <p>Our bridal collection is made to order, in collaboration with Swaine Collective, to bring your getting-ready moments to life.</p>
-      <a class="btn" href={mailto('Bridal and bachelorette')}>Plan yours with us</a>
-      <Image src={scarab} alt="White silk pajamas with a scarab embroidered on the pocket" widths={[500, 1000]} sizes="(max-width: 900px) 80vw, 34vw" />
+      <a class="btn" href="/bridal">See the bridal collection</a>
     </div>
   </section>
 

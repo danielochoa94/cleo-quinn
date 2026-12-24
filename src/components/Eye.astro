@@ -1,8 +1,8 @@
 ---
 interface Props {
   id: string;
-  /** greet: opens, glances around, and winks on load. sleepy: stays shut until scrolled into view. */
-  mood?: 'greet' | 'sleepy';
+  /** greet: opens, glances around, and winks on load. sleepy: stays shut until scrolled into view. drowsy: stays shut, but peeks. */
+  mood?: 'greet' | 'sleepy' | 'drowsy';
 }
 
 const { id, mood } = Astro.props;

@@ -3,11 +3,10 @@ const track = product.querySelector<HTMLElement>('[data-track]')!;
 const slides = [...track.children] as HTMLElement[];
 const thumbs = [...product.querySelectorAll<HTMLButtonElement>('[data-thumb]')];
 const arrows = [...product.querySelectorAll<HTMLButtonElement>('[data-slide]')];
-const behavior: ScrollBehavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 let index = 0;
 
 function show(i: number): void {
-  track.scrollTo({ left: slides[i].offsetLeft, behavior });
+  track.scrollTo({ left: slides[i].offsetLeft, behavior: 'smooth' });
 }
 
 function mark(): void {

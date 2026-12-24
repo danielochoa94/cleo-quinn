@@ -3,7 +3,6 @@ type Ease = (t: number) => number;
 const easeOut: Ease = (t) => 1 - (1 - t) ** 3;
 const easeBack: Ease = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
 const wait = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // How far each lash rides down with the lid: the lid's own travel at that lash's position on the curve.
 const LASH_TRAVEL = [0.25, 0.43, 0.5, 0.43, 0.25];
@@ -80,6 +79,19 @@ class Eye {
     });
   }
 
+  /** Opens halfway for a look around, then goes back to sleep. */
+  async peek(): Promise<void> {
+    await this.play(async () => {
+      await wait(500);
+      await this.lidTo(0.42, 700, easeOut);
+      for (const [x, ms] of [[-0.8, 700], [0.8, 800], [0, 400]]) {
+        this.look(x, 0.25);
+        await wait(ms);
+      }
+      await this.lidTo(0, 500, easeOut);
+    });
+  }
+
   private async winkOnce(): Promise<void> {
     this.svg.animate(
       [{ rotate: '0deg', scale: '1' }, { rotate: '-4deg', scale: '.97', offset: 0.3 }, { rotate: '-4deg', scale: '.97', offset: 0.55 }, { rotate: '0deg', scale: '1' }],
@@ -91,7 +103,7 @@ class Eye {
   }
 
   private async play(scene: () => Promise<void>): Promise<void> {
-    if (this.busy || still) return;
+    if (this.busy) return;
     this.busy = true;
     await scene();
     this.busy = false;
@@ -118,55 +130,57 @@ const eyes: Eye[] = [...document.querySelectorAll<SVGSVGElement>('[data-eye]')].
 
 export const findEye = (id: string): Eye | undefined => eyes.find((e) => e.svg.dataset.eye === id);
 
-if (!still) {
-  const visitors = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      visitors.unobserve(entry.target);
-      void eyes.find((e) => e.svg === entry.target)?.wake();
-    }
-  }, { threshold: 0.6 });
-
-  for (const eye of eyes) {
-    eye.svg.addEventListener('click', () => {
-      if (!eye.asleep) void eye.wink();
-    });
-    if (!eye.svg.dataset.mood) continue;
-    eye.draw(0);
-    if (eye.svg.dataset.mood === 'greet') void eye.greet();
-    else {
-      eye.asleep = true;
-      visitors.observe(eye.svg);
-    }
+const visitors = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    visitors.unobserve(entry.target);
+    void eyes.find((e) => e.svg === entry.target)?.wake();
   }
-  document.documentElement.classList.add('eyes-ready');
+}, { threshold: 0.6 });
 
-  let tracking = false;
-  let queued = false;
-  addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    tracking = true;
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      for (const eye of eyes) eye.lookAt(e.clientX, e.clientY);
-    });
-  }, { passive: true });
-  addEventListener('pointerdown', (e) => {
-    for (const eye of eyes) eye.lookAt(e.clientX, e.clientY);
-  }, { passive: true });
-
-  // Without a mouse to follow, glance at the clip on the left, then the lotus on the right.
-  const glances = [[-0.9, 0.3], [0.9, 0.3], [0, 0]];
-  let step = 0;
-  setInterval(() => {
-    if (document.hidden) return;
-    step++;
-    for (const eye of eyes) {
-      if (eye.busy || eye.asleep) continue;
-      if (!tracking) eye.look(glances[step % 3][0], glances[step % 3][1]);
-      void eye.blink();
-    }
-  }, 4600);
+for (const eye of eyes) {
+  eye.svg.addEventListener('click', () => {
+    if (!eye.asleep) void eye.wink();
+    else if (eye.svg.dataset.mood === 'drowsy') void eye.peek();
+  });
+  if (!eye.svg.dataset.mood) continue;
+  eye.draw(0);
+  if (eye.svg.dataset.mood === 'greet') {
+    void eye.greet();
+    continue;
+  }
+  eye.asleep = true;
+  if (eye.svg.dataset.mood === 'drowsy') void eye.peek();
+  else visitors.observe(eye.svg);
 }
+document.documentElement.classList.add('eyes-ready');
+
+let tracking = false;
+let queued = false;
+addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  tracking = true;
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    for (const eye of eyes) eye.lookAt(e.clientX, e.clientY);
+  });
+}, { passive: true });
+addEventListener('pointerdown', (e) => {
+  for (const eye of eyes) eye.lookAt(e.clientX, e.clientY);
+}, { passive: true });
+
+// Without a mouse to follow, glance at the clip on the left, then the lotus on the right.
+const glances = [[-0.9, 0.3], [0.9, 0.3], [0, 0]];
+let step = 0;
+setInterval(() => {
+  if (document.hidden) return;
+  step++;
+  for (const eye of eyes) {
+    if (eye.svg.dataset.mood === 'drowsy' && step % 2 === 0) void eye.peek();
+    if (eye.busy || eye.asleep) continue;
+    if (!tracking) eye.look(glances[step % 3][0], glances[step % 3][1]);
+    void eye.blink();
+  }
+}, 4600);

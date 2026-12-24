@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { EMAIL } from '../data/catalog';
+import veil from '../assets/bridal-veil.webp';
+import scarab from '../assets/bridal-scarab.webp';
+import ankh from '../assets/bridal-ankh.webp';
+---
+
+<Base title="Bridal" description="Made-to-order veils and silk pajamas for weddings and bachelorettes, by Cleo Quinn and Swaine Collective." image={veil}>
+  <section class="vows">
+    <div>
+      <h1>Don’t mind if I do</h1>
+      <p>Our bridal collection is made to order, in collaboration with Swaine Collective, to bring your getting-ready moments to life.</p>
+      <a class="btn" href="#plan">Plan yours with us</a>
+    </div>
+    <Image src={veil} alt="Sheer white veil embroidered “don’t mind if I do” in pink" widths={[720, 1444]} sizes="(max-width: 900px) 100vw, 60vw" loading="eager" />
+  </section>
+
+  <section class="keepsakes band">
+    <h2>Silk for the morning of, with a little Egypt on the pocket</h2>
+    <figure>
+      <Image src={scarab} alt="Ivory silk pajamas with a scarab on the pocket, beside a sleep mask, navy socks, and a drawstring bag" widths={[700, 1400]} sizes="(max-width: 900px) 100vw, 58vw" />
+      <figcaption><h3>The scarab</h3><p>Embroidered in pink and lapis blue on ivory silk.</p></figcaption>
+    </figure>
+    <figure>
+      <Image src={ankh} alt="Ivory silk pajamas with an ankh embroidered on the pocket" widths={[600, 982]} sizes="(max-width: 900px) 100vw, 38vw" />
+      <figcaption><h3>The ankh</h3><p>The same ivory silk, piped in pink.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="plan band" id="plan">
+    <div>
+      <h2>Tell us about the day</h2>
+      <p>Share what you know so far. This opens an email to Hannah with your answers filled in.</p>
+    </div>
+    <form data-email={EMAIL}>
+      <fieldset class="full">
+        <legend>What are we celebrating?</legend>
+        <div class="pay">
+          {['Wedding', 'Bachelorette', 'Both'].map((o, i) => <label><input type="radio" name="occasion" value={o} checked={i === 0} /><span>{o}</span></label>)}
+        </div>
+      </fieldset>
+      <label>Date <input id="date" name="date" type="date" /></label>
+      <label>How many people? <input id="people" name="people" type="number" min="1" inputmode="numeric" /></label>
+      <label class="full">What do you have in mind? <textarea id="idea" name="idea" rows="4"></textarea></label>
+      <button class="btn full" type="submit">Write the email</button>
+    </form>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.plan form')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const answers = [['Celebrating', 'occasion'], ['Date', 'date'], ['People', 'people'], ['What I have in mind', 'idea']]
+      .map(([label, key]) => [label, String(data.get(key) ?? '').trim()])
+      .filter(([, value]) => value)
+      .map(([label, value]) => `${label}: ${value}`);
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Bridal and bachelorette')}&body=${encodeURIComponent(answers.join('\r\n'))}`;
+  });
+</script>
