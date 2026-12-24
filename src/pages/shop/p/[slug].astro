@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Swatches from '../../../components/Swatches.astro';
 import { products, type Photo, type Product } from '../../../data/catalog';
+import { link } from '../../../data/link';
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
@@ -125,7 +126,7 @@ const jsonLd = {
           const art = p.cutout ?? p.colors?.[0].cutout;
           return (
             <li>
-              <a href={`/shop/p/${p.slug}`}>
+              <a href={link(`/shop/p/${p.slug}`)}>
                 <span class:list={['others-art', p.tone, { photo: !art }]}><Image src={(art ?? p.image).src} alt="" widths={[300, 520]} sizes="(max-width: 760px) 45vw, 30vw" /></span>
                 <span class="row"><span>{p.name}</span><span>${p.price}</span></span>
               </a>

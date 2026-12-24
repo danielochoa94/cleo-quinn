@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Eye from '../components/Eye.astro';
+import { link } from '../data/link';
 ---
 
 <Base title="Checkout" description="Check out your Cleo Quinn bag.">
@@ -35,7 +36,7 @@ import Eye from '../components/Eye.astro';
       <ul class="lines" data-bag-lines></ul>
       <div class="bag-empty" data-bag-empty>
         <p>Nothing in here yet.</p>
-        <a class="btn" href="/shop">Shop clips and socks</a>
+        <a class="btn" href={link('/shop')}>Shop clips and socks</a>
       </div>
       <div class="sums" data-bag-full>
         <p><span>Subtotal</span><span data-bag-total></span></p>
@@ -48,7 +49,7 @@ import Eye from '../components/Eye.astro';
     <Eye id="thanks" />
     <h1 tabindex="-1">Thank you</h1>
     <p>The order confirmation goes here. This is a concept, so nothing was ordered or charged.</p>
-    <a class="btn" href="/">Back to home</a>
+    <a class="btn" href={link('/')}>Back to home</a>
   </section>
 </Base>
 <script>

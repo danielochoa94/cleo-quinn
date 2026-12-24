@@ -3,6 +3,7 @@ import '@fontsource/allura/400.css';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import cutLotus from '../assets/cut-lotus.png';
+import { link } from '../data/link';
 ---
 
 <Base title="About" description="Cleo Quinn is a collection of life’s little joys, inspired by Brooklyn and Egypt, and the love story that brought them together.">
@@ -17,7 +18,7 @@ import cutLotus from '../assets/cut-lotus.png';
       <p class="close">With love,</p>
       <p class="sign">Hannah</p>
     </article>
-    <a class="btn" href="/shop">Shop the collection</a>
+    <a class="btn" href={link('/shop')}>Shop the collection</a>
   </div>
 </Base>
 

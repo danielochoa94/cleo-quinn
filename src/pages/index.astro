@@ -11,6 +11,7 @@ import pilates from '../assets/pilates.webp';
 import coffee from '../assets/coffee.webp';
 import travel from '../assets/travel.webp';
 import veil from '../assets/bridal-veil.webp';
+import { link } from '../data/link';
 ---
 
 <Base>
@@ -36,7 +37,7 @@ import veil from '../assets/bridal-veil.webp';
     <h2>For travel, pilates, yoga, and just being cozy at home.</h2>
     <Image class="wild-a" src={pilates} alt="White grippy socks on a pilates reformer" widths={[480, 900]} sizes="(max-width: 760px) 60vw, 38vw" />
     <Image class="wild-b" src={coffee} alt="White grippy socks and sneakers on a coffee run" widths={[400, 700]} sizes="(max-width: 760px) 45vw, 25vw" />
-    <a class="btn line" href="/shop/p/grippy-socks">See the socks</a>
+    <a class="btn line" href={link('/shop/p/grippy-socks')}>See the socks</a>
   </section>
 
   <section class="pouch">
@@ -45,9 +46,9 @@ import veil from '../assets/bridal-veil.webp';
       <h2>Break out the good stuff</h2>
       <p>The crocodile pouch, our CQ original. Perfect for every day, travel, and the in between.</p>
       <ul>
-        {preorder.map((p) => <li><a href={`/shop/p/${p.slug}`}><span>{p.name}</span><span>${p.price}</span></a></li>)}
+        {preorder.map((p) => <li><a href={link(`/shop/p/${p.slug}`)}><span>{p.name}</span><span>${p.price}</span></a></li>)}
       </ul>
-      <a class="btn" href={`/shop/p/${preorder[0].slug}`}>Pre-order the pouch</a>
+      <a class="btn" href={link(`/shop/p/${preorder[0].slug}`)}>Pre-order the pouch</a>
     </div>
   </section>
 
@@ -56,7 +57,7 @@ import veil from '../assets/bridal-veil.webp';
       <p class="soon">Coming soon</p>
       <h2>The travel collection</h2>
       <p>From TSA to unpacking, we’ve got you covered with essentials.</p>
-      <a class="btn line" href="/coming-soon">See what’s coming</a>
+      <a class="btn line" href={link('/coming-soon')}>See what’s coming</a>
     </div>
     <Image src={travel} alt="Lotus-print packing cubes, neck pillow, eye mask, and pouches laid flat" widths={[700, 1400]} sizes="(max-width: 900px) 100vw, 58vw" />
   </section>
@@ -66,12 +67,12 @@ import veil from '../assets/bridal-veil.webp';
     <div>
       <h2>Don’t mind if I do</h2>
       <p>Our bridal collection is made to order, in collaboration with Swaine Collective, to bring your getting-ready moments to life.</p>
-      <a class="btn" href="/bridal">See the bridal collection</a>
+      <a class="btn" href={link('/bridal')}>See the bridal collection</a>
     </div>
   </section>
 
   <section class="story band">
     <p>Brooklyn is home, and through my husband Ahmed, Egypt became part of my family. I wanted to hold a little of both.</p>
-    <a class="btn line" href="/about">Read Hannah’s story</a>
+    <a class="btn line" href={link('/about')}>Read Hannah’s story</a>
   </section>
 </Base>

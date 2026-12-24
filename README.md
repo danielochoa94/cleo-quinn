@@ -17,6 +17,12 @@ npm run check    # type-checks the templates
 - Move an item from `upcoming` to `products` when it goes on sale, and it gets its own page.
 - Colors and type live at the top of `src/styles/global.css`.
 
+## Preview
+
+Every push to `main` deploys to GitHub Pages at https://danielochoa94.github.io/cleo-quinn/.
+Pages serves the site from a subfolder, so wrap internal paths in `link()` from `src/data/link.ts`.
+Every page has a `noindex` tag in `src/layouts/Base.astro`. Remove it before a real launch.
+
 ## Bag and checkout
 
 This is a design concept, so nothing is ordered or charged.

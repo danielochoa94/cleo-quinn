@@ -3,10 +3,11 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { EMAIL, ETSY, mailto } from '../data/catalog';
 import ankh from '../assets/bridal-ankh.webp';
+import { link } from '../data/link';
 
 const topics = [
   ['An order', mailto('Question about my order')],
-  ['Bridal or bachelorette', '/bridal#plan'],
+  ['Bridal or bachelorette', link('/bridal#plan')],
   ['Something coming soon', mailto('Tell me what’s coming')],
   ['Just saying hi', mailto('Hi, Hannah')],
 ];

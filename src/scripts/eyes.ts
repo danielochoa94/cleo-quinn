@@ -36,15 +36,6 @@ class Eye {
     this.iris.style.transform = `translate(${x * 190}px, ${y * 60}px)`;
   }
 
-  lookAt(clientX: number, clientY: number): void {
-    const box = this.svg.getBoundingClientRect();
-    if (this.busy || box.bottom < 0 || box.top > innerHeight) return;
-    const dx = (clientX - (box.left + box.width / 2)) / (box.width * 0.6);
-    const dy = (clientY - (box.top + box.height * 0.68)) / (box.width * 0.6);
-    const reach = Math.max(1, Math.hypot(dx, dy));
-    this.look(dx / reach, dy / reach);
-  }
-
   async blink(): Promise<void> {
     await this.play(async () => {
       await this.lidTo(0, 90, easeOut);
@@ -155,32 +146,7 @@ for (const eye of eyes) {
 }
 document.documentElement.classList.add('eyes-ready');
 
-let tracking = false;
-let queued = false;
-addEventListener('pointermove', (e) => {
-  if (e.pointerType !== 'mouse') return;
-  tracking = true;
-  if (queued) return;
-  queued = true;
-  requestAnimationFrame(() => {
-    queued = false;
-    for (const eye of eyes) eye.lookAt(e.clientX, e.clientY);
-  });
-}, { passive: true });
-addEventListener('pointerdown', (e) => {
-  for (const eye of eyes) eye.lookAt(e.clientX, e.clientY);
-}, { passive: true });
-
-// Without a mouse to follow, glance at the clip on the left, then the lotus on the right.
-const glances = [[-0.9, 0.3], [0.9, 0.3], [0, 0]];
-let step = 0;
 setInterval(() => {
   if (document.hidden) return;
-  step++;
-  for (const eye of eyes) {
-    if (eye.svg.dataset.mood === 'drowsy' && step % 2 === 0) void eye.peek();
-    if (eye.busy || eye.asleep) continue;
-    if (!tracking) eye.look(glances[step % 3][0], glances[step % 3][1]);
-    void eye.blink();
-  }
+  for (const eye of eyes) if (!eye.asleep) void eye.blink();
 }, 4600);

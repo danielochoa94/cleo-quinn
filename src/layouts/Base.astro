@@ -10,6 +10,7 @@ import Bag from '../components/Bag.astro';
 import Eye from '../components/Eye.astro';
 import share from '../assets/pouch.webp';
 import { EMAIL, ETSY } from '../data/catalog';
+import { link } from '../data/link';
 
 interface Props {
   title?: string;
@@ -25,11 +26,11 @@ const {
 const fullTitle = title ? `${title} | Cleo Quinn` : 'Cleo Quinn | Life’s little joys';
 const og = await getImage({ src: image, width: 1200, format: 'jpeg' });
 const links = [
-  ['Shop', '/shop'],
-  ['Coming soon', '/coming-soon'],
-  ['Bridal', '/bridal'],
-  ['About', '/about'],
-  ['Contact', '/contact'],
+  ['Shop', link('/shop')],
+  ['Coming soon', link('/coming-soon')],
+  ['Bridal', link('/bridal')],
+  ['About', link('/about')],
+  ['Contact', link('/contact')],
 ];
 ---
 
@@ -39,9 +40,10 @@ const links = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    <meta name="robots" content="noindex" />
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

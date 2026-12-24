@@ -190,9 +190,8 @@ html:not(.eyes-ready) [data-mood] { animation: show 0s 2s both; }
 .soon-hero .eye { width: min(520px, 78vw); }
 .soon-hero h1 { font-size: clamp(4.4rem, 15vw, 14rem); line-height: .84; letter-spacing: -.035em; }
 .soon-hero p { max-width: 44ch; }
-.travel.teaser { align-items: center; }
-.travel.teaser .travel-text { padding-block: clamp(40px, 6vw, 96px); }
-.travel.teaser > img { width: 100%; mix-blend-mode: multiply; }
+.travel.teaser .travel-text { justify-content: center; padding-block: 24px; }
+.travel.teaser > img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
 
 /* Bridal */
 .bridal { display: grid; grid-template-columns: 1fr 1fr; background: var(--pink); }
@@ -392,7 +391,7 @@ footer :focus-visible { outline-color: #fff; }
   .checkout, .vows, .plan, .keepsakes { grid-template-columns: 1fr; }
   .vows { min-height: 0; }
   .vows > div { padding-inline: var(--gutter); }
-  .travel.teaser .travel-text { padding-bottom: 0; }
+  .travel.teaser .travel-text { padding-block: clamp(40px, 6vw, 96px) 24px; }
   .checkout form { padding-inline: var(--gutter); }
   .checkout aside { padding-inline: var(--gutter); }
   .stage { position: relative; top: 0; height: min(68svh, 125vw); min-height: 400px; }

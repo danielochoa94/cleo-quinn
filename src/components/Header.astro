@@ -2,29 +2,30 @@
 import { Image } from 'astro:assets';
 import Wordmark from './Wordmark.astro';
 import { products } from '../data/catalog';
+import { link } from '../data/link';
 
 const links = [
-  ['Coming soon', '/coming-soon'],
-  ['Bridal', '/bridal'],
-  ['About', '/about'],
-  ['Contact', '/contact'],
+  ['Coming soon', link('/coming-soon')],
+  ['Bridal', link('/bridal')],
+  ['About', link('/about')],
+  ['Contact', link('/contact')],
 ];
 const path = Astro.url.pathname.replace(/\/$/, '');
 const current = (href: string): 'page' | undefined => (path === href ? 'page' : undefined);
 ---
 
 <header class="site">
-  <a class="home" href="/" aria-label="Cleo Quinn, home"><Wordmark /></a>
+  <a class="home" href={link('/')} aria-label="Cleo Quinn, home"><Wordmark /></a>
   <nav class="wide" aria-label="Main">
     <div class="shop-item" data-shop-menu>
-      <a href="/shop" aria-current={current('/shop')}>Shop</a>
+      <a href={link('/shop')} aria-current={current(link('/shop'))}>Shop</a>
       <ul class="shop-menu">
         {
           products.map((p) => {
             const art = p.cutout ?? p.colors?.[0].cutout;
             return (
               <li>
-                <a href={`/shop/p/${p.slug}`}>
+                <a href={link(`/shop/p/${p.slug}`)}>
                   <span class:list={['shop-art', p.tone, { photo: !art }]}><Image src={(art ?? p.image).src} alt="" widths={[260, 480]} sizes="20vw" /></span>
                   <span class="shop-name">{p.name}</span>
                   <span>${p.price}{p.status === 'preorder' && ', pre-order'}</span>
@@ -45,7 +46,7 @@ const current = (href: string): 'page' | undefined => (path === href ? 'page' : 
     <details class="menu">
       <summary aria-label="Menu"><span></span><span></span></summary>
       <nav aria-label="Main">
-        {[['Shop', '/shop'], ...links].map(([label, href], i) => <a href={href} style={`--i:${i}`} aria-current={current(href)}>{label}</a>)}
+        {[['Shop', link('/shop')], ...links].map(([label, href], i) => <a href={href} style={`--i:${i}`} aria-current={current(href)}>{label}</a>)}
       </nav>
     </details>
   </div>

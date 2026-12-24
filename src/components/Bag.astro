@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import { products } from '../data/catalog';
 import type { BagItem } from '../scripts/bag';
+import { link } from '../data/link';
 
 const items: Record<string, BagItem> = {};
 for (const p of products) {
@@ -13,7 +14,7 @@ for (const p of products) {
       color: color?.name,
       price: p.price,
       preorder: p.status === 'preorder',
-      href: `/shop/p/${p.slug}`,
+      href: link(`/shop/p/${p.slug}`),
       tone: color?.tone ?? p.tone,
       cutout: Boolean(art),
       img: img.src,
@@ -49,11 +50,11 @@ for (const p of products) {
     <ul class="lines" data-bag-lines></ul>
     <div class="bag-empty" data-bag-empty>
       <p>Nothing in here yet.</p>
-      <a class="btn" href="/shop">Shop clips and socks</a>
+      <a class="btn" href={link('/shop')}>Shop clips and socks</a>
     </div>
     <div class="bag-foot" data-bag-full>
       <p class="sum"><span>Subtotal</span><span data-bag-total></span></p>
-      <a class="btn" href="/checkout">Check out</a>
+      <a class="btn" href={link('/checkout')}>Check out</a>
     </div>
   </div>
 </dialog>

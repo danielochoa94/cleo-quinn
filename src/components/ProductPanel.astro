@@ -2,13 +2,14 @@
 import { Image } from 'astro:assets';
 import Swatches from './Swatches.astro';
 import type { Product } from '../data/catalog';
+import { link } from '../data/link';
 
 interface Props {
   product: Product;
 }
 
 const { product } = Astro.props;
-const href = `/shop/p/${product.slug}`;
+const href = link(`/shop/p/${product.slug}`);
 const choices = product.colors?.filter((c) => c.cutout) ?? [];
 ---
 
