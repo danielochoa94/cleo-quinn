@@ -8,7 +8,7 @@ import Wordmark from '../components/Wordmark.astro';
 import Header from '../components/Header.astro';
 import Bag from '../components/Bag.astro';
 import Eye from '../components/Eye.astro';
-import share from '../assets/pouch.webp';
+import card from '../assets/social-card.png';
 import { EMAIL, ETSY } from '../data/catalog';
 import { link } from '../data/link';
 
@@ -21,10 +21,12 @@ interface Props {
 const {
   title,
   description = 'Statement clips, grip socks, and beauty essentials to use, wear, and give. Inspired by Brooklyn and Egypt.',
-  image = share,
+  image,
 } = Astro.props;
 const fullTitle = title ? `${title} | Cleo Quinn` : 'Cleo Quinn | Life’s little joys';
-const og = await getImage({ src: image, width: 1200, format: 'jpeg' });
+// Link previews are wide, so tall or small photos fall back to the brand card.
+const wide = image && image.width >= 1200 && image.width > image.height;
+const og = await getImage({ src: wide ? image : card, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 88 });
 const links = [
   ['Shop', link('/shop')],
   ['Coming soon', link('/coming-soon')],
@@ -48,7 +50,12 @@ const links = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:site_name" content="Cleo Quinn" />
     <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={wide ? fullTitle : 'The Cleo Quinn logo under a wide-open eye, between a cobalt eye clip and a pink lotus clip'} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>

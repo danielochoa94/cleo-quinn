@@ -23,6 +23,8 @@ Every push to `main` deploys to GitHub Pages at https://danielochoa94.github.io/
 Pages serves the site from a subfolder, so wrap internal paths in `link()` from `src/data/link.ts`.
 Every page has a `noindex` tag in `src/layouts/Base.astro`. Remove it before a real launch.
 
+Link previews use `src/assets/social-card.png`, or the page's own photo when it is wide enough.
+
 ## Bag and checkout
 
 This is a design concept, so nothing is ordered or charged.

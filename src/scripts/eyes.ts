@@ -36,14 +36,6 @@ class Eye {
     this.iris.style.transform = `translate(${x * 190}px, ${y * 60}px)`;
   }
 
-  async blink(): Promise<void> {
-    await this.play(async () => {
-      await this.lidTo(0, 90, easeOut);
-      await wait(40);
-      await this.lidTo(1, 170, easeOut);
-    });
-  }
-
   async wink(): Promise<void> {
     await this.play(() => this.winkOnce());
   }
@@ -145,8 +137,3 @@ for (const eye of eyes) {
   else visitors.observe(eye.svg);
 }
 document.documentElement.classList.add('eyes-ready');
-
-setInterval(() => {
-  if (document.hidden) return;
-  for (const eye of eyes) if (!eye.asleep) void eye.blink();
-}, 4600);
