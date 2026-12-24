@@ -5,6 +5,8 @@ import '@fontsource-variable/newsreader/wght.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Wordmark from '../components/Wordmark.astro';
+import Header from '../components/Header.astro';
+import Bag from '../components/Bag.astro';
 import Eye from '../components/Eye.astro';
 import share from '../assets/pouch.webp';
 import { EMAIL, ETSY } from '../data/catalog';
@@ -13,14 +15,12 @@ interface Props {
   title?: string;
   description?: string;
   image?: ImageMetadata;
-  headerTone?: 'lilac' | 'blush';
 }
 
 const {
   title,
   description = 'Statement clips, grip socks, and beauty essentials to use, wear, and give. Inspired by Brooklyn and Egypt.',
   image = share,
-  headerTone = 'blush',
 } = Astro.props;
 const fullTitle = title ? `${title} | Cleo Quinn` : 'Cleo Quinn | Life’s little joys';
 const og = await getImage({ src: image, width: 1200, format: 'jpeg' });
@@ -31,7 +31,6 @@ const links = [
   ['About', '/about'],
   ['Contact', '/contact'],
 ];
-const path = Astro.url.pathname.replace(/\/$/, '');
 ---
 
 <!doctype html>
@@ -52,19 +51,10 @@ const path = Astro.url.pathname.replace(/\/$/, '');
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class={`site ${headerTone}`}>
-      <a class="home" href="/" aria-label="Cleo Quinn, home"><Wordmark /></a>
-      <nav class="wide" aria-label="Main">
-        {links.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
-      </nav>
-      <details class="menu">
-        <summary>Menu</summary>
-        <nav aria-label="Main">{links.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
-      </details>
-    </header>
+    <Header />
     <main id="main"><slot /></main>
     <footer class="site">
-      <div class="foot-eye"><Eye id="foot" /></div>
+      <div class="foot-eye"><Eye id="foot" mood="sleepy" /></div>
       <div class="foot-links">
         <Wordmark />
         <nav aria-label="Footer">
@@ -74,9 +64,11 @@ const path = Astro.url.pathname.replace(/\/$/, '');
         <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </div>
     </footer>
+    <Bag />
     <script>
       import '../scripts/eyes';
       import '../scripts/ui';
+      import '../scripts/bag';
     </script>
   </body>
 </html>

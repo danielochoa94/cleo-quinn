@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Swatches from './Swatches.astro';
 import type { Product } from '../data/catalog';
 
 interface Props {
@@ -11,33 +12,20 @@ const href = `/shop/p/${product.slug}`;
 const choices = product.colors?.filter((c) => c.cutout) ?? [];
 ---
 
-<article class:list={['panel', product.tone]}>
+<article class:list={['panel', product.tone]} data-product>
   <a class="panel-art" href={href} tabindex="-1" aria-hidden="true">
     {
       choices.length > 0
         ? choices.map((c, i) => (
-            <Image src={c.cutout!} alt="" widths={[360, 560]} sizes="(max-width: 760px) 70vw, 28vw" data-color={c.name} hidden={i > 0} />
+            <Image src={c.cutout!.src} alt="" widths={[360, 520]} sizes="(max-width: 760px) 70vw, 28vw" data-color={c.name} hidden={i > 0} />
           ))
-        : <Image src={product.cutout!} alt="" widths={[360, 550]} sizes="(max-width: 760px) 70vw, 28vw" />
+        : <Image src={product.cutout!.src} alt="" widths={[360, 550]} sizes="(max-width: 760px) 70vw, 28vw" />
     }
   </a>
   <div class="panel-text">
     <h3><a href={href}>{product.name}</a></h3>
     <p class="price">${product.price}</p>
-    {
-      choices.length > 0 && (
-        <fieldset class="swatches" data-swatches>
-          <legend class="sr">Preview color</legend>
-          {choices.map((c, i) => (
-            <label>
-              <input type="radio" name={`${product.slug}-color`} value={c.name} checked={i === 0} />
-              <span style={`--c:${c.swatch}`} />
-              <span class="sr">{c.name}</span>
-            </label>
-          ))}
-        </fieldset>
-      )
-    }
-    <a class="btn" href={product.buyUrl} aria-label={`Buy ${product.name}`}>Buy now</a>
+    {choices.length > 0 && <Swatches name={`${product.slug}-color`} colors={choices} />}
+    <button class="btn" type="button" data-add={product.slug} aria-label={`Add ${product.name} to bag`}>Add to bag</button>
   </div>
 </article>

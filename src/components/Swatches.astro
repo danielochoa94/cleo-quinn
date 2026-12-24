@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { Color } from '../data/catalog';
+
+interface Props {
+  name: string;
+  colors: Color[];
+  /** Show each color as a labeled card instead of a dot. */
+  cards?: boolean;
+}
+
+const { name, colors, cards = false } = Astro.props;
+---
+
+<fieldset class={cards ? 'color-cards' : 'swatches'} data-swatches>
+  <legend class:list={{ sr: !cards }}>Color{cards && <>: <span data-color-name>{colors[0].name}</span></>}</legend>
+  {
+    colors.map((c, i) => (
+      <label>
+        <input type="radio" name={name} value={c.name} checked={i === 0} data-color-tone={c.tone} />
+        {cards && c.cutout ? (
+          <span class:list={['card-art', c.tone]}><Image src={c.cutout.src} alt="" width={140} /></span>
+        ) : (
+          <span class="dot" style={`--c:${c.swatch}`} />
+        )}
+        <span class:list={{ sr: !cards }}>{c.name}</span>
+      </label>
+    ))
+  }
+</fieldset>

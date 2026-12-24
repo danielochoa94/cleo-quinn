@@ -13,12 +13,14 @@ npm run check    # type-checks the templates
 
 ## Edit it
 
-- Products, prices, copy, and store links live in `src/data/catalog.ts`.
+- Products, prices, and copy live in `src/data/catalog.ts`.
 - Move an item from `upcoming` to `products` when it goes on sale, and it gets its own page.
 - Colors and type live at the top of `src/styles/global.css`.
 
-## Checkout
+## Bag and checkout
 
-Buy buttons link to the matching product on the current Squarespace store.
-If this site replaces cleoquinn.com, those links break, so point `STORE` in the catalog at the store's new address first.
+This is a design concept, so nothing is ordered or charged.
+The bag is saved in the browser with `localStorage`.
+`/checkout` has a placeholder where the payment provider's form goes, and it doesn't send or save what's typed.
+Copy marked "Placeholder" on the product pages needs Hannah's real sizing, care, shipping, and returns details.
 "Tell me when" links open a prefilled email.

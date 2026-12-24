@@ -1,0 +1,59 @@
+---
+import { getImage } from 'astro:assets';
+import { products } from '../data/catalog';
+import type { BagItem } from '../scripts/bag';
+
+const items: Record<string, BagItem> = {};
+for (const p of products) {
+  for (const color of p.colors ?? [undefined]) {
+    const art = color?.cutout ?? p.cutout;
+    const img = await getImage({ src: (art ?? p.image).src, width: 220 });
+    items[color ? `${p.slug}|${color.name}` : p.slug] = {
+      name: p.name,
+      color: color?.name,
+      price: p.price,
+      preorder: p.status === 'preorder',
+      href: `/shop/p/${p.slug}`,
+      tone: color?.tone ?? p.tone,
+      cutout: Boolean(art),
+      img: img.src,
+    };
+  }
+}
+---
+
+<script type="application/json" id="bag-items" is:inline set:html={JSON.stringify(items)} />
+<template id="bag-line">
+  <li class="line">
+    <a class="line-art"><img alt="" /></a>
+    <div>
+      <a class="line-name"></a>
+      <p class="line-meta"></p>
+      <div class="qty">
+        <button type="button" data-step="-1">−</button>
+        <output></output>
+        <button type="button" data-step="1">+</button>
+      </div>
+    </div>
+    <span class="line-price"></span>
+  </li>
+</template>
+<dialog class="bag" id="bag" aria-labelledby="bag-title">
+  <div class="bag-in">
+    <div class="bag-top">
+      <h2 id="bag-title">Your bag</h2>
+      <button class="round" type="button" data-bag-close aria-label="Close bag">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg>
+      </button>
+    </div>
+    <ul class="lines" data-bag-lines></ul>
+    <div class="bag-empty" data-bag-empty>
+      <p>Nothing in here yet.</p>
+      <a class="btn" href="/shop">Shop clips and socks</a>
+    </div>
+    <div class="bag-foot" data-bag-full>
+      <p class="sum"><span>Subtotal</span><span data-bag-total></span></p>
+      <a class="btn" href="/checkout">Check out</a>
+    </div>
+  </div>
+</dialog>

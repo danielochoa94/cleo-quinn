@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Wordmark from './Wordmark.astro';
+import { products } from '../data/catalog';
+
+const left = [
+  ['Coming soon', '/#coming-soon'],
+  ['Bridal', '/#bridal'],
+];
+const right = [
+  ['About', '/about'],
+  ['Contact', '/contact'],
+];
+const path = Astro.url.pathname.replace(/\/$/, '');
+const current = (href: string): 'page' | undefined => (path === href ? 'page' : undefined);
+---
+
+<header class="site">
+  <nav class="wide" aria-label="Main">
+    <div class="shop-item" data-shop-menu>
+      <a href="/shop" aria-current={current('/shop')}>Shop</a>
+      <ul class="shop-menu">
+        {
+          products.map((p) => {
+            const art = p.cutout ?? p.colors?.[0].cutout;
+            return (
+              <li>
+                <a href={`/shop/p/${p.slug}`}>
+                  <span class:list={['shop-art', p.tone, { photo: !art }]}><Image src={(art ?? p.image).src} alt="" widths={[260, 480]} sizes="20vw" /></span>
+                  <span class="shop-name">{p.name}</span>
+                  <span>${p.price}{p.status === 'preorder' && ', pre-order'}</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+    {left.map(([label, href]) => <a href={href}>{label}</a>)}
+  </nav>
+  <details class="menu">
+    <summary aria-label="Menu"><span></span><span></span></summary>
+    <nav aria-label="Main">
+      {[['Shop', '/shop'], ...left, ...right].map(([label, href], i) => <a href={href} style={`--i:${i}`} aria-current={current(href)}>{label}</a>)}
+    </nav>
+  </details>
+  <a class="home" href="/" aria-label="Cleo Quinn, home"><Wordmark /></a>
+  <div class="end">
+    <nav class="wide" aria-label="More">{right.map(([label, href]) => <a href={href} aria-current={current(href)}>{label}</a>)}</nav>
+    <button class="bag-open" type="button" data-bag-open>Bag <span class="bag-iris"><span data-bag-count>0</span></span></button>
+  </div>
+</header>

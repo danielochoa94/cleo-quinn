@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
-import { ETSY, products, type Product } from '../../../data/catalog';
+import Swatches from '../../../components/Swatches.astro';
+import { products, type Photo, type Product } from '../../../data/catalog';
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
@@ -12,66 +13,129 @@ interface Props {
 }
 
 const { product } = Astro.props;
-const main = product.photos[0].src;
+const { colors = [], image } = product;
+const inColors = colors.filter((c) => c.cutout);
+const cutouts: Photo[] = inColors.length > 0 ? inColors.map((c) => ({ ...c.cutout!, color: c.name })) : product.cutout ? [product.cutout] : [];
+const photos = cutouts.length > 0 ? product.photos : [image, ...product.photos];
+const count = photos.length + (cutouts.length > 0 ? 1 : 0);
+const tone = inColors[0]?.tone ?? product.tone;
+const preorder = product.status === 'preorder';
 const others = products.filter((p) => p !== product).slice(0, 3);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: product.name,
   description: product.blurb,
-  image: new URL(product.photos[0].src.src, Astro.site).href,
+  image: new URL(image.src.src, Astro.site).href,
   brand: { '@type': 'Brand', name: 'Cleo Quinn' },
   offers: {
     '@type': 'Offer',
     price: product.price,
     priceCurrency: 'USD',
-    availability: `https://schema.org/${product.status === 'available' ? 'InStock' : 'PreOrder'}`,
-    url: product.buyUrl,
+    availability: `https://schema.org/${preorder ? 'PreOrder' : 'InStock'}`,
+    url: new URL(Astro.url.pathname, Astro.site).href,
   },
 };
 ---
 
-<Base title={product.name} description={product.blurb} image={product.photos[0].src}>
+<Base title={product.name} description={product.blurb} image={image.src}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
-  <div class="product">
-    <div class:list={['gallery', { solo: product.photos.length === 1, wide: main.width > main.height, small: main.width < 400 }]}>
+  <div class="product" data-product>
+    <section class="stage" aria-label="Pictures">
+      <div class="track" data-track>
+        {
+          cutouts.length > 0 && (
+            <div class="slide cut" data-tone={tone}>
+              {cutouts.map((c, i) => (
+                <Image src={c.src} alt={c.alt} loading="eager" data-color={c.color} hidden={i > 0} />
+              ))}
+            </div>
+          )
+        }
+        {
+          photos.map((photo, i) => (
+            <figure class:list={['slide', { small: photo.src.width < 400 }]}>
+              <Image src={photo.src} alt={photo.alt} widths={[640, 1280]} sizes="(max-width: 900px) 100vw, 58vw" loading={count === photos.length && i === 0 ? 'eager' : 'lazy'} />
+              {photo.color && <figcaption data-shown-in={photo.color} hidden={photo.color === colors[0]?.name}>Shown in {photo.color.toLowerCase()}</figcaption>}
+            </figure>
+          ))
+        }
+      </div>
       {
-        product.photos.map((photo, i) => (
-          <Image src={photo.src} alt={photo.alt} widths={[480, 1000]} sizes="(max-width: 900px) 100vw, 60vw" loading={i === 0 ? 'eager' : 'lazy'} />
-        ))
-      }
-    </div>
-    <div class="buy">
-      {product.status === 'preorder' && <p class="soon">Pre-order</p>}
-      <h1>{product.name}</h1>
-      <p class="price">${product.price}</p>
-      <p>{product.blurb}</p>
-      {
-        product.colors && (
-          <ul class="colors" aria-label="Colors">
-            {product.colors.map((c) => <li><span style={`--c:${c.swatch}`} />{c.name}</li>)}
-          </ul>
+        count > 1 && (
+          <div class="stage-nav">
+            <div class="thumbs">
+              {cutouts.length > 0 && (
+                <button type="button" data-thumb data-tone={tone} aria-label={`Picture 1 of ${count}`} aria-current="true">
+                  {cutouts.map((c, i) => <Image src={c.src} alt="" width={140} data-color={c.color} hidden={i > 0} />)}
+                </button>
+              )}
+              {photos.map((photo, i) => (
+                <button class="photo" type="button" data-thumb aria-label={`Picture ${i + 1 + count - photos.length} of ${count}`}>
+                  <Image src={photo.src} alt="" width={160} />
+                </button>
+              ))}
+            </div>
+            <div class="arrows">
+              <button class="round" type="button" data-slide="-1" aria-label="Previous picture"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" /></svg></button>
+              <button class="round" type="button" data-slide="1" aria-label="Next picture"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" /></svg></button>
+            </div>
+          </div>
         )
       }
-      <a class="btn" href={product.buyUrl}>{product.status === 'available' ? 'Buy now' : 'Pre-order'}</a>
-      <p class="note">
-        {product.colors && 'Pick your color at checkout. '}{product.status === 'available' && <>Prefer Etsy? <a href={ETSY}>Visit our shop there</a>.</>}
-      </p>
+    </section>
+    <div class="buy">
+      <div class="buy-head">
+        <h1>{product.name}</h1>
+        <p class="price">${product.price}{preorder && <span class="soon"> pre-order</span>}</p>
+      </div>
+      <p>{product.blurb}</p>
+      {colors.length > 0 && <Swatches name="color" colors={colors} cards />}
+      <div class="add">
+        <div class="qty" data-qty role="group" aria-label="Quantity">
+          <button type="button" data-step="-1" aria-label="One fewer">−</button>
+          <output>1</output>
+          <button type="button" data-step="1" aria-label="One more">+</button>
+        </div>
+        <button class="btn" type="button" data-add={product.slug}>
+          <span>{preorder ? 'Pre-order' : 'Add to bag'}</span><span data-total={product.price}>${product.price}</span>
+        </button>
+      </div>
+      <div class="folds">
+        <details open>
+          <summary>Details</summary>
+          <ul>{product.details.map((d) => <li>{d}</li>)}</ul>
+        </details>
+        <details>
+          <summary>Size and care</summary>
+          <p>Placeholder. Sizing, materials, and care go here.</p>
+        </details>
+        <details>
+          <summary>Shipping and returns</summary>
+          <p>Placeholder. Delivery times, shipping cost, and the return policy go here.</p>
+        </details>
+      </div>
     </div>
   </div>
   <section class="band others">
     <h2>More little joys</h2>
     <ul>
       {
-        others.map((p) => (
-          <li>
-            <a href={`/shop/p/${p.slug}`}>
-              <span class:list={['others-art', p.tone, { photo: !p.cutout }]}><Image src={p.cutout ?? p.photos[0].src} alt="" widths={[300, 550]} sizes="(max-width: 760px) 45vw, 30vw" /></span>
-              <span class="row"><span>{p.name}</span><span>${p.price}</span></span>
-            </a>
-          </li>
-        ))
+        others.map((p) => {
+          const art = p.cutout ?? p.colors?.[0].cutout;
+          return (
+            <li>
+              <a href={`/shop/p/${p.slug}`}>
+                <span class:list={['others-art', p.tone, { photo: !art }]}><Image src={(art ?? p.image).src} alt="" widths={[300, 520]} sizes="(max-width: 760px) 45vw, 30vw" /></span>
+                <span class="row"><span>{p.name}</span><span>${p.price}</span></span>
+              </a>
+            </li>
+          );
+        })
       }
     </ul>
   </section>
 </Base>
+<script>
+  import '../../../scripts/product';
+</script>

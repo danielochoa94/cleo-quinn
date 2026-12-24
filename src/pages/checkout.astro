@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Eye from '../components/Eye.astro';
+---
+
+<Base title="Checkout" description="Check out your Cleo Quinn bag.">
+  <div class="checkout" data-checkout>
+    <form autocomplete="off">
+      <h1>Checkout</h1>
+      <fieldset>
+        <legend>Contact</legend>
+        <label class="full">Email <input id="email" type="email" placeholder="you@example.com" /></label>
+      </fieldset>
+      <fieldset>
+        <legend>Delivery</legend>
+        <label>First name <input id="first" /></label>
+        <label>Last name <input id="last" /></label>
+        <label class="full">Address <input id="address" /></label>
+        <label>City <input id="city" /></label>
+        <label>ZIP code <input id="zip" inputmode="numeric" /></label>
+        <label class="full">Gift note, if it’s for someone else <textarea id="note" rows="2"></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>Payment</legend>
+        <div class="pay full">
+          {['Card', 'Apple Pay', 'PayPal'].map((p, i) => <label><input type="radio" name="pay" value={p} checked={i === 0} /><span>{p}</span></label>)}
+        </div>
+        <p class="full placeholder">Placeholder. The payment provider’s secure form goes here.</p>
+      </fieldset>
+      <button class="btn" type="submit" data-bag-full><span>Place order</span><span data-bag-total></span></button>
+      <p class="note">This is a design concept. Nothing is ordered, charged, or saved.</p>
+    </form>
+    <aside aria-label="Your order">
+      <h2>Your order</h2>
+      <ul class="lines" data-bag-lines></ul>
+      <div class="bag-empty" data-bag-empty>
+        <p>Nothing in here yet.</p>
+        <a class="btn" href="/shop">Shop clips and socks</a>
+      </div>
+      <div class="sums" data-bag-full>
+        <p><span>Subtotal</span><span data-bag-total></span></p>
+        <p><span>Shipping</span><span>To be set</span></p>
+        <p class="sum"><span>Total</span><span data-bag-total></span></p>
+      </div>
+    </aside>
+  </div>
+  <section class="thanks" data-thanks hidden>
+    <Eye id="thanks" />
+    <h1 tabindex="-1">Thank you</h1>
+    <p>The order confirmation goes here. This is a concept, so nothing was ordered or charged.</p>
+    <a class="btn" href="/">Back to home</a>
+  </section>
+</Base>
+<script>
+  import { emptyBag } from '../scripts/bag';
+  import { findEye } from '../scripts/eyes';
+
+  const checkout = document.querySelector<HTMLElement>('[data-checkout]')!;
+  const thanks = document.querySelector<HTMLElement>('[data-thanks]')!;
+  checkout.querySelector('form')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    checkout.hidden = true;
+    thanks.hidden = false;
+    emptyBag();
+    scrollTo({ top: 0, behavior: 'instant' });
+    thanks.querySelector('h1')!.focus({ preventScroll: true });
+    setTimeout(() => void findEye('thanks')?.wink(), 500);
+  });
+</script>

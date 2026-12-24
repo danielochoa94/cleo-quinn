@@ -5,7 +5,6 @@ import cutSockBlue from '../assets/cut-sock-blue.png';
 import cutSockWhite from '../assets/cut-sock-white.png';
 import clip from '../assets/clip.webp';
 import lotus from '../assets/lotus.webp';
-import sockWhite from '../assets/sock-white.webp';
 import sockBlue from '../assets/sock-blue.webp';
 import pilates from '../assets/pilates.webp';
 import coffee from '../assets/coffee.webp';
@@ -25,20 +24,22 @@ import pressedPowder from '../assets/pressed-powder.webp';
 export const EMAIL = 'hswaine820@gmail.com';
 export const ETSY = 'https://www.etsy.com/shop/CleoQuinnStudio';
 
-// Checkout lives on the Squarespace store. If this site takes over cleoquinn.com, point this at the store's new home.
-const STORE = 'https://www.cleoquinn.com/shop/p/';
-
 export const mailto = (subject: string): string => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
 
 export interface Photo {
   src: ImageMetadata;
   alt: string;
+  /** The color pictured, so the page can say so when a different one is selected. */
+  color?: string;
 }
+
+export type Tone = 'pink' | 'lilac' | 'cobalt' | 'sky';
 
 export interface Color {
   name: string;
   swatch: string;
-  cutout?: ImageMetadata;
+  cutout?: Photo;
+  tone?: Tone;
 }
 
 export interface Product {
@@ -46,11 +47,13 @@ export interface Product {
   name: string;
   price: number;
   status: 'available' | 'preorder';
-  tone: 'pink' | 'lilac' | 'cobalt' | 'sky';
+  tone: Tone;
   blurb: string;
-  buyUrl: string;
-  cutout?: ImageMetadata;
+  details: string[];
+  image: Photo;
+  cutout?: Photo;
   colors?: Color[];
+  /** Extra gallery pictures, shown after the cutout or main image. */
   photos: Photo[];
 }
 
@@ -69,9 +72,10 @@ export const products: Product[] = [
     status: 'available',
     tone: 'pink',
     blurb: 'A claw clip with a little personality. Ward off bad energy with the Evil Eye clip.',
-    buyUrl: `${STORE}product-3-szb2y-gzh2r-tzhkx-b6hhj-8jtax`,
-    cutout: cutClip,
-    photos: [{ src: clip, alt: 'Cobalt claw clip shaped like an evil eye, with a pearl white and pink center' }],
+    details: ['Cobalt marbled claw clip', 'Pearl white and pink eye on both sides'],
+    image: { src: clip, alt: 'Cobalt claw clip shaped like an evil eye, with a pearl white and pink center' },
+    cutout: { src: cutClip, alt: 'Cobalt claw clip shaped like an evil eye, with a pearl white and pink center' },
+    photos: [],
   },
   {
     slug: 'grippy-socks',
@@ -80,17 +84,25 @@ export const products: Product[] = [
     status: 'available',
     tone: 'lilac',
     blurb: 'Great for travel, pilates, yoga, and just being cozy at home.',
-    buyUrl: `${STORE}grippy-socks`,
-    cutout: cutSockBlue,
+    details: ['Grip dots along the sole', 'Embroidered eye at the ankle', 'Red Cleo Quinn label on the cuff'],
+    image: { src: sockBlue, alt: 'Blue ankle sock with white grip dots and an embroidered eye' },
     colors: [
-      { name: 'Blue', swatch: '#1c46b0', cutout: cutSockBlue },
-      { name: 'White', swatch: '#fffdf6', cutout: cutSockWhite },
+      {
+        name: 'Blue',
+        swatch: '#1c46b0',
+        tone: 'lilac',
+        cutout: { src: cutSockBlue, alt: 'Blue ankle sock with white grip dots and an embroidered white eye' },
+      },
+      {
+        name: 'White',
+        swatch: '#fffdf6',
+        tone: 'cobalt',
+        cutout: { src: cutSockWhite, alt: 'White ankle sock with grip dots and an embroidered blue eye' },
+      },
     ],
     photos: [
-      { src: sockBlue, alt: 'Blue ankle sock with white grip dots and an embroidered eye' },
-      { src: sockWhite, alt: 'White ankle sock with grip dots and an embroidered blue eye' },
-      { src: pilates, alt: 'White grippy socks worn on a pilates reformer' },
-      { src: coffee, alt: 'White grippy socks worn with sneakers on a coffee run' },
+      { src: pilates, alt: 'White grippy socks worn on a pilates reformer', color: 'White' },
+      { src: coffee, alt: 'White grippy socks worn with sneakers on a coffee run', color: 'White' },
     ],
   },
   {
@@ -100,9 +112,10 @@ export const products: Product[] = [
     status: 'available',
     tone: 'cobalt',
     blurb: 'A blush lotus in full bloom, edged in gold, on a comb that tucks into your hair.',
-    buyUrl: `${STORE}lotus-flower-clip`,
-    cutout: cutLotus,
-    photos: [{ src: lotus, alt: 'Pearly pink lotus flower hair comb with gold edging and center' }],
+    details: ['Pearly blush petals with gold edging', 'Hair comb back'],
+    image: { src: lotus, alt: 'Pearly pink lotus flower hair comb with gold edging and center' },
+    cutout: { src: cutLotus, alt: 'Pearly pink lotus flower hair comb with gold edging and center' },
+    photos: [],
   },
   {
     slug: 'crocodile-pouch',
@@ -111,14 +124,14 @@ export const products: Product[] = [
     status: 'preorder',
     tone: 'sky',
     blurb: 'The CQ original. Perfect for every day, travel, and the in between.',
-    buyUrl: `${STORE}crocodile-pouch`,
     colors: [
       { name: 'Baby Blue', swatch: '#8fb4d8' },
       { name: 'Deep Purple', swatch: '#4a2352' },
     ],
+    details: ['Croc texture with a zip top', '“Break out the good stuff” embroidered on the front'],
+    image: { src: pouch, alt: 'Baby blue croc pouch embroidered “Break out the good stuff”, holding a clip and socks', color: 'Baby Blue' },
     photos: [
-      { src: pouch, alt: 'Baby blue croc pouch embroidered “Break out the good stuff”, holding a clip and socks' },
-      { src: unboxing, alt: 'Croc pouch, clip, and socks in a navy gift box lined with eye-print tissue' },
+      { src: unboxing, alt: 'Croc pouch, clip, and socks in a navy gift box lined with eye-print tissue', color: 'Baby Blue' },
     ],
   },
   {
@@ -128,8 +141,9 @@ export const products: Product[] = [
     status: 'preorder',
     tone: 'sky',
     blurb: 'Silk with a croc print, in five colors. Plain, or with “Break out the good stuff” in white script and a maroon evil eye.',
-    buyUrl: `${STORE}crocodile-pouch-1`,
-    photos: [{ src: pouchMini, alt: 'Small baby blue drawstring pouch embroidered “Break out the good stuff”' }],
+    details: ['Drawstring top', 'Embroidered or plain'],
+    image: { src: pouchMini, alt: 'Small baby blue drawstring pouch embroidered “Break out the good stuff”' },
+    photos: [],
   },
 ];
 

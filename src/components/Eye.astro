@@ -1,25 +1,27 @@
 ---
 interface Props {
   id: string;
+  /** greet: opens, glances around, and winks on load. sleepy: stays shut until scrolled into view. */
+  mood?: 'greet' | 'sleepy';
 }
 
-const { id } = Astro.props;
+const { id, mood } = Astro.props;
+const lids = 'M24 390Q500 -4 976 390Q500 784 24 390Z';
+const lashes = ['M92 122l72 88', 'M274 -4l50 128', 'M500 -44v136', 'M726 -4l-50 128', 'M908 122l-72 88'];
 ---
 
-<svg class="eye" data-eye viewBox="0 -70 1000 680" aria-hidden="true">
+<svg class="eye" data-eye={id} data-mood={mood} viewBox="0 -70 1000 680" aria-hidden="true">
   <defs>
-    <clipPath id={`${id}-lids`}><path d="M24 390Q500 -4 976 390Q500 784 24 390Z" /></clipPath>
+    <clipPath id={`${id}-lids`}><path data-lid d={lids} /></clipPath>
   </defs>
-  <g class="lashes"><path d="M92 122l72 88M274 -4l50 128M500 -44v136M726 -4l-50 128M908 122l-72 88" /></g>
-  <g class="lids">
-    <path class="white" d="M24 390Q500 -4 976 390Q500 784 24 390Z" />
-    <g clip-path={`url(#${id}-lids)`}>
-      <g data-iris>
-        <circle class="iris" cx="500" cy="390" r="166" />
-        <circle class="pupil" cx="500" cy="390" r="80" />
-        <circle class="glint" cx="550" cy="340" r="30" />
-      </g>
+  <g class="lashes">{lashes.map((d) => <path data-lash d={d} />)}</g>
+  <path class="white" data-lid d={lids} />
+  <g clip-path={`url(#${id}-lids)`}>
+    <g data-iris>
+      <circle class="iris" cx="500" cy="390" r="166" />
+      <circle class="pupil" cx="500" cy="390" r="80" />
+      <circle class="glint" cx="550" cy="340" r="30" />
     </g>
-    <path class="rim" d="M24 390Q500 -4 976 390Q500 784 24 390Z" />
   </g>
+  <path class="rim" data-lid d={lids} />
 </svg>

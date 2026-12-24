@@ -18,14 +18,14 @@ import veil from '../assets/bridal-veil.webp';
 import scarab from '../assets/bridal-scarab.webp';
 ---
 
-<Base headerTone="lilac">
+<Base>
   <section class="hero">
     <div class="hero-art">
-      <Eye id="hero" />
+      <Eye id="hero" mood="greet" />
       <Image class="hero-clip" src={cutClip} alt="" widths={[240, 520]} sizes="(max-width: 760px) 38vw, 300px" loading="eager" />
       <Image class="hero-lotus" src={cutLotus} alt="" widths={[240, 540]} sizes="(max-width: 760px) 40vw, 320px" loading="eager" />
     </div>
-    <h1>Life’s little joys</h1>
+    <h1><span>Life’s</span> <span>little</span> <span>joys</span></h1>
     <div class="hero-line">
       <p>Statement clips, grip socks, and beauty essentials, inspired by Brooklyn and Egypt.</p>
       <a class="btn" href="#available">Shop clips and socks</a>
@@ -52,7 +52,7 @@ import scarab from '../assets/bridal-scarab.webp';
       <ul>
         {preorder.map((p) => <li><a href={`/shop/p/${p.slug}`}><span>{p.name}</span><span>${p.price}</span></a></li>)}
       </ul>
-      <a class="btn" href={preorder[0].buyUrl}>Pre-order the pouch</a>
+      <a class="btn" href={`/shop/p/${preorder[0].slug}`}>Pre-order the pouch</a>
     </div>
   </section>
 

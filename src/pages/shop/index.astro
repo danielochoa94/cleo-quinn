@@ -21,7 +21,7 @@ import { available, ETSY, preorder } from '../../data/catalog';
       {
         preorder.map((p) => (
           <a href={`/shop/p/${p.slug}`}>
-            <span class="pre-art"><Image src={p.photos[0].src} alt={p.photos[0].alt} widths={[480, 1200]} sizes="(max-width: 760px) 100vw, 60vw" /></span>
+            <span class="pre-art"><Image src={p.image.src} alt={p.image.alt} widths={[480, 1200]} sizes="(max-width: 760px) 100vw, 60vw" /></span>
             <span class="row"><span>{p.name}</span><span>${p.price}</span></span>
           </a>
         ))
